@@ -510,7 +510,7 @@ bash localenv.sh
 cd ../rcc-api
 ../gradlew bootRun
 # Или через IDE
-# Main class: io.student.rococo.RococoApiApplication
+# Main class: io.student.rcc.RococoApiApplication
 ```
 
 ### Проверка работоспособности

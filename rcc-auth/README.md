@@ -269,7 +269,7 @@ cd rcc-auth
 ../gradlew bootRun
 
 # Или через IDE
-# Main class: io.student.rococo.RococoAuthApplication
+# Main class: io.student.rcc.RococoAuthApplication
 ```
 
 ### Проверка работоспособности
