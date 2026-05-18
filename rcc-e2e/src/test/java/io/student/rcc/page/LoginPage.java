@@ -21,7 +21,7 @@ public class LoginPage {
     @Step("Проверить, что отображается текст заголовка 'Rococo' на странице авторизации")
     public LoginPage isLoginTitleDisplayed() {
         title.shouldBe(visible);
-        return new LoginPage();
+        return this;
     }
 
     @Step("Войти c именем {'username'} и паролем {'password'}")
@@ -29,53 +29,54 @@ public class LoginPage {
         usernameInput.setValue(username);
         passwordInput.setValue(password);
         submitButton.click();
-        return new LoginPage();
+        return this;
     }
 
     @Step("Ввести имя пользователя {'username'}")
     public LoginPage setUsername(String username) {
         usernameInput.setValue(username);
-        return new LoginPage();
+        return this;
     }
 
     @Step("Ввести пароль {'password'}")
     public LoginPage setPassword(String password) {
         passwordInput.setValue(password);
-        return new LoginPage();
+        return this;
     }
 
     @Step("Кликнуть на кнопку 'Войти'")
     public LoginPage clickSubmitButton() {
         submitButton.click();
-        return new LoginPage();
+        return this;
     }
 
     @Step("Кликнуть на иконку глаза для отображения пароля")
     public LoginPage clickEyeButton() {
         eyeButton.click();
-        return new LoginPage();
+        return this;
     }
 
     @Step("Проверить, что пароль отображается в виде текста")
     public LoginPage isPasswordTextDisplayed() {
         ExpectedConditions.attributeToBe(passwordInput, "type", "text");
-        return new LoginPage();
+        return this;
     }
 
     @Step("Проверить, что пароль отображается в виде точек")
     public LoginPage isPasswordHidden() {
         ExpectedConditions.attributeToBe(passwordInput, "type", "password");
-        return new LoginPage();
+        return this;
     }
 
     @Step("Проверить, что отображается ошибка аутентификации")
     public LoginPage isLoginErrorDisplayed() {
         loginError.shouldBe(visible);
-        return new LoginPage();
+        return this;
     }
 
     @Step("Нажать на кнопку 'Войти'")
-    public void clickRegistrationButton() {
+    public LoginPage clickRegistrationButton() {
         registrationButton.click();
+        return this;
     }
 }

@@ -17,7 +17,7 @@ public class UserExtension implements BeforeEachCallback, ParameterResolver {
 
     public static final ExtensionContext.Namespace NAMESPACE = ExtensionContext.Namespace.create(UserExtension.class);
     private final UsersClient usersClient = new UsersDbClient();
-    private UserDataGenerator userDataGenerator = new UserDataGenerator();
+    private final UserDataGenerator userDataGenerator = new UserDataGenerator();
 
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {
@@ -29,11 +29,7 @@ public class UserExtension implements BeforeEachCallback, ParameterResolver {
                     UserJson user = new UserJson(
                             null,
                             userDataGenerator.generatedUsername(),
-                            userDataGenerator.generatedPassword(),
-                            true,
-                            true,
-                            true,
-                            true
+                            userDataGenerator.generatedPassword()
                     );
                     UserJson createUser = usersClient.createUser(user.username(), user.password());
                     context.getStore(NAMESPACE)
@@ -46,7 +42,7 @@ public class UserExtension implements BeforeEachCallback, ParameterResolver {
     public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
         return parameterContext.getParameter()
                 .getType()
-                .isAssignableFrom(UserJson.class);
+                .equals(UserJson.class);
     }
 
     @Override

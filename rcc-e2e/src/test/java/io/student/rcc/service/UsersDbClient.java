@@ -13,18 +13,17 @@ import java.util.UUID;
 public class UsersDbClient implements UsersClient {
     private static final Config CFG = Config.getInstance();
     private final PasswordEncoder passwordEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    private final JdbcTemplate jdbcTemplate = new JdbcTemplate(
+            new SingleConnectionDataSource(
+                    CFG.userJdbcUrl(),
+                    CFG.dbUsername(),
+                    CFG.dbPassword(),
+                    false
+            )
+    );
 
     @Override
     public UserJson createUser(String username, String password) {
-        final JdbcTemplate jdbcTemplate = new JdbcTemplate(
-                new SingleConnectionDataSource(
-                        CFG.userJdbcUrl(),
-                        CFG.dbUsername(),
-                        CFG.dbPassword(),
-                        false
-                )
-        );
-
         final String userId = UUID.randomUUID().toString();
 
         jdbcTemplate.update(
@@ -49,11 +48,7 @@ public class UsersDbClient implements UsersClient {
         return new UserJson(
                 UUID.fromString(userId),
                 username,
-                password,
-                true,
-                true,
-                true,
-                true
+                password
         );
     }
 }

@@ -12,12 +12,12 @@ public class MainPage {
 
     public MainPage isTitleDisplayed() {
         title.shouldBe(visible);
-        return new MainPage();
+        return this;
     }
 
     public MainPage tapOnLoginButton() {
         LoginButton.click();
-        return new MainPage();
+        return this;
     }
 
 }

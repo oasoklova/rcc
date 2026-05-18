@@ -10,13 +10,5 @@ public record UserJson(
         @JsonProperty("username")
         String username,
         @JsonProperty("password")
-        String password,
-        @JsonProperty ("enabled")
-        Boolean enabled,
-        @JsonProperty ("account_non_expire")
-        Boolean account_non_expire,
-        @JsonProperty ("account_non_locked")
-        Boolean account_non_locked,
-        @JsonProperty ("credentials_non_expired")
-        Boolean credentials_non_expired) {
+        String password) {
 }
